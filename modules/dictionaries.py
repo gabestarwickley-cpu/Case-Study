@@ -1,5 +1,13 @@
 from .boilerplate import *
 
+#List of dictionaries used
+flowrates = {}
+cp = {}
+hf = {}
+mw = {}
+hf_phases = {}
+
+
 #Master streams and components lists
 #Water (H2O) referred to as "W"
 #call this with streams or comp
@@ -85,7 +93,7 @@ mw = {
      "ptn": 72.1488,
      }
 
-hf = {
+hf_phases = {
      "etl_l": -277.63/mw["etl"]*0.94781712*453.59237,
      "wtr_l": -285.84/mw["wtr"]*0.94781712*453.59237,
      "ptn_l": -173.00/mw["ptn"]*0.94781712*453.59237,

@@ -15,3 +15,10 @@ Pull: retrieve files from repository
 Commit: Saves changes to your own computer only.
 Push: Save committed files to repository
 clone: Download repository
+
+Summary of repository changes and features
+- Folder for all our modules. Functions, dictionaries, and boilerplate can be imported easily.
+- Previous saved work from the Google Collab is here
+- A dedicated workspace for each person to code in VS while accessing tools from the repository under workspaces folder
+- ignore pycache and gitignore. thats just the computer loading in files from the repository.
+- Our current solutions to every single problem
