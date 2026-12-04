@@ -1,0 +1,8 @@
+Here's how to use Github
+1. Install github desktop and git and vscode
+   a. github desktop lets you save changes and retrieve changes from the repository
+   b. git is just an engine
+   c. VScode allows you to write code
+2. Retrieve code from repository before writing any
+3. Write your own code
+4. Save it to the repository
