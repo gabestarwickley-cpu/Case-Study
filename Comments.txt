@@ -3,11 +3,14 @@ Here's how to use Github
    a. github desktop lets you save changes and retrieve changes from the repository
    b. git is just an engine
    c. VScode allows you to write code
+1a. To download the repository onto your computer for the first time, you need to clone the repository
 2. Retrieve code from repository before writing any
 3. Write your own code
-4. Save it to the repository
+4. Save it to your computer
+5. Upload code to the repository
 
 Terminology for Github
 Pull: retrieve files from repository
-Push: Save files to repository
-Commit: Saves changes to your own computer only. We don't need this. 
+Commit: Saves changes to your own computer only.
+Push: Save committed files to repository
+clone: Download repository
