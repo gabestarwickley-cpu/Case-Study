@@ -1,0 +1,1 @@
+For this project, we will be solving problems for the case study pdf file. We will record solutions and code in this repository. We will upload useful tools for solving problems using this repository.
