@@ -6,3 +6,8 @@ Here's how to use Github
 2. Retrieve code from repository before writing any
 3. Write your own code
 4. Save it to the repository
+
+Terminology for Github
+Pull: retrieve files from repository
+Push: Save files to repository
+Commit: Saves changes to your own computer only. We don't need this. 
