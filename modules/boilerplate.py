@@ -10,3 +10,11 @@ import matplotlib.pyplot as plt
 
 from sympy import symbols, solve
 from scipy.optimize import fsolve
+
+import byutpl.properties.ethanol as etl
+import byutpl.properties.water as wtr
+import byutpl.properties.pentane as ptn
+from scipy.integrate import quad 
+import byutpl.eos.srk as srk
+from scipy.optimize import root
+import numpy as np

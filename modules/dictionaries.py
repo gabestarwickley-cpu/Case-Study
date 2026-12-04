@@ -1,4 +1,5 @@
 from .boilerplate import *
+from .boilerplate import np
 
 #List of dictionaries used
 flowrates = {}
