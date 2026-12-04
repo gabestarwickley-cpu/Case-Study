@@ -155,3 +155,5 @@ def solve_flowrates(flowrates, equations):
 
     print("Successfully solved!")
     return True
+
+#Manually filling values
