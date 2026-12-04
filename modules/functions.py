@@ -4,6 +4,11 @@ from .boilerplate import etl, wtr, ptn
 from .boilerplate import quad, root, srk
 from .constants import Tref_K
 
+# Functions contained
+# hij
+# phase
+# psat
+# psia
 
 def hij(T,P,Species,Phase):
     '''
