@@ -7,7 +7,7 @@ cp = {}
 hf = {}
 mw = {}
 hf_phases = {}
-
+wf = {}
 
 #Master streams and components lists
 #Water (H2O) referred to as "W"
@@ -48,6 +48,12 @@ for number in streams:
     for component in comp:
         flowrates[number][component] = None
 print(flowrates)
+
+wf = {}
+for number in streams:
+    flowrates[number] = {}
+    for component in comp:
+        flowrates[number][component] = None
 
 def unknown_flowrates():
     """
