@@ -125,3 +125,135 @@ def P_psia(P):
     return P*14.6959
 
 P_psia(2)
+
+# --------------------------------------------------------
+#        Qdot Solver
+# --------------------------------------------------------
+
+# Enter the number of streams in your system, as a number (ex: 3)
+# For "mdot" array, each row is a stream, and the columns represent components. If a component is absent from a stream, put 0.
+    # The order of the components in the columns is the same order as the "Components" array
+# Temperature in F of each stream. Keep the same order of streams as the rows in "Components" array. If row 1 corresponds to stream 60, and
+    # row two corresponds to stream 61, then your first value for T in the array should be for stream 60. 
+# Pressure in psia of each stream. Keep the same order as the temperature array.
+# For "v_stream", enter 1 for an "out" stream, and -1 for "in." Same order as before. 
+# For "Phase_array", enter the phases of the components as a string (ex: 'vapor'). Same order as before. 
+
+
+Streams     = 3 
+Components  = np.array(['water','ethanol','pentane']) 
+mdot        = np.array([[100,0,0],   
+                        [70,0,0],    
+                        [30,0,0]])
+T_array     = np.array([77,77,77])   
+P_array     = np.array([14.7,14.7,14.7])    
+v_stream    = np.array([-1,1,1]) 
+Phase_array = np.array(['liquid','liquid','liquid'])
+
+hij_array = np.zeros([Streams,len(Components)])
+for i in range(Streams):
+    for j in range(len(Components)):
+        hij_array[i][j] = hij(T_array[i],P_array[i],Components[j],Phase_array[i])
+
+print(hij_array)
+
+Qdot = 0
+for i in range(Streams):
+    for j in range(len(Components)):
+        Qdot += v_stream[i]*mdot[i][j]*hij_array[i][j]
+
+print(f'Qdot = {Qdot:.2f} BTU/hr')
+
+# --------------------------------------------------------
+#        T Solver (given Qdot)
+# --------------------------------------------------------
+
+# Enter the number of streams in your system, as a number (ex: 3)
+# For "mdot" array, each row is a stream, and the columns represent components. If a component is absent from a stream, put 0.
+    # The order of the components in the columns is the same order as the "Components" array
+# Pressure in psia of each stream. Keep the same order as the temperature array.
+# For "v_stream", enter 1 for an "out" stream, and -1 for "in." Same order as before. 
+# For "Phase_array", enter the phases of the components as a string (ex: 'vapor'). Same order as before.
+# For Qdot, enter the Q for the process unit in BTU/hr. If adiabatic, enter 0. 
+
+Streams       = 3
+Components    = np.array(['water','ethanol','pentane'])
+mdot          = np.array([[100,0,0],
+                        [70,0,0],
+                        [30,0,0]])
+P_array       = np.array([14.7,14.7,14.7])
+v_stream      = np.array([-1,1,1]) # 1 for out, -1 for in
+Phase_array   = np.array(['liquid','liquid','liquid'])
+Qdot          = 599
+
+# Edit the "T_Known_array" with the temperature you know, if F. Keep the same order as before. Move "T_unknown"
+    # to the correct position in the array so it corresponds with the stream with the unknown temperature. 
+
+def f(T_unknown):
+
+    T_Known_array = np.array([77,77,T_unknown[0]])
+
+    hij_array = np.zeros([Streams,len(Components)])
+    for i in range(Streams):
+        for j in range(len(Components)):
+            hij_array[i][j] = hij(T_Known_array[i],P_array[i],Components[j],Phase_array[i])
+
+    
+    eq = 0 - Qdot
+    for i in range(Streams):
+        for j in range(len(Components)):
+            eq = eq + v_stream[i]*mdot[i][j]*hij_array[i][j]
+    return(eq)
+
+T_unknown_guess = 79
+
+ans = root(f,T_unknown_guess)
+T_unknown = ans.x[0]
+print(f'Residual for root is {ans.fun:.3e}')
+print(f'T_unknown = {T_unknown:.0f} °F')
+
+
+# --------------------------------------------------------
+#        Energy and Mass Balance Solver
+# --------------------------------------------------------
+
+Streams       = 3
+Components    = np.array(['water','ethanol','pentane'])
+T_array       = np.array([77,77,97])   
+P_array       = np.array([14.7,14.7,14.7])
+v_stream      = np.array([-1,1,1]) # 1 for out, -1 for in
+Phase_array   = np.array(['liquid','liquid','liquid'])
+Qdot          = 599
+
+def f(unknowns):
+
+    m1,m3 = unknowns
+    
+    mdot_Known_array = np.array([[m1,0,0],
+                                 [70,0,0],
+                                 [m3,0,0]])
+
+    hij_array = np.zeros([Streams,len(Components)])
+    for i in range(Streams):
+        for j in range(len(Components)):
+            hij_array[i][j] = hij(T_array[i],P_array[i],Components[j],Phase_array[i])
+
+    # This loop iterates and updates 0 in "eq1 = 0 - Qdot" until it find the mass that makes the Qdot it found minus Qdot of system equal 0
+    eq1 = 0 - Qdot
+    for i in range(Streams):
+        for j in range(len(Components)):
+            eq1 = eq1 + v_stream[i]*mdot_Known_array[i][j]*hij_array[i][j]
+    
+    eq2 = 70 - m1 + m3
+    
+    return([eq1,eq2])
+
+unknowns_guess = (79,20)
+
+ans = root(f,unknowns_guess)
+unknowns = ans.x
+
+for i in (ans.fun):
+    print(f'Residual for root is {i:.3e}')
+for i in (ans.x):
+    print(f'unknowns = {i:.3f} lbm/hr')
