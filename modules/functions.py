@@ -1,5 +1,5 @@
 from .boilerplate import *
-from .dictionaries import hf, mw
+from .dictionaries import hf, mw, hf_phases
 from .boilerplate import etl, wtr, ptn
 from .boilerplate import quad, root, srk
 from .constants import Tref_K
@@ -22,42 +22,42 @@ def hij(T,P,Species,Phase):
         def cp(T_K):
             return etl.lcp(T_K)
             
-        ans = hf['etl_l'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0])/mw["etl"]/1055.05585262*453.59237
+        ans = hf_phases['etl_l'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0])/mw["etl"]/1055.05585262*453.59237
         return ans
 
     elif Species == 'ethanol' and Phase == 'vapor':
         def cp(T_K):
             return etl.icp(T_K)
             
-        ans = hf['etl_v'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0] + srk.hrv((T-32)*(5/9)+273.15,P*6894.76,etl.tc,etl.pc,etl.acen))/mw["etl"]/1055.05585262*453.59237
+        ans = hf_phases['etl_v'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0] + srk.hrv((T-32)*(5/9)+273.15,P*6894.76,etl.tc,etl.pc,etl.acen))/mw["etl"]/1055.05585262*453.59237
         return ans
         
     elif Species == 'water' and Phase == 'liquid':
         def cp(T_K):
             return wtr.lcp(T_K)
             
-        ans = hf['wtr_l'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0])/mw["wtr"]/1055.05585262*453.59237
+        ans = hf_phases['wtr_l'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0])/mw["wtr"]/1055.05585262*453.59237
         return ans
 
     elif Species == 'water' and Phase == 'vapor':
         def cp(T_K):
             return wtr.icp(T_K)
             
-        ans = hf['wtr_v'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0] + srk.hrv((T-32)*(5/9)+273.15,P*6894.76,wtr.tc,wtr.pc,wtr.acen))/mw["wtr"]/1055.05585262*453.59237
+        ans = hf_phases['wtr_v'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0] + srk.hrv((T-32)*(5/9)+273.15,P*6894.76,wtr.tc,wtr.pc,wtr.acen))/mw["wtr"]/1055.05585262*453.59237
         return ans
 
     elif Species == 'pentane' and Phase == 'liquid':
         def cp(T_K):
             return ptn.lcp(T_K)
             
-        ans = hf['ptn_l'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0])/mw["ptn"]/1055.05585262*453.59237
+        ans = hf_phases['ptn_l'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0])/mw["ptn"]/1055.05585262*453.59237
         return ans
 
     elif Species == 'pentane' and Phase == 'vapor':
         def cp(T_K):
             return ptn.icp(T_K)
             
-        ans = hf['ptn_v'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0] + srk.hrv((T-32)*(5/9)+273.15,P*6894.76,ptn.tc,ptn.pc,ptn.acen))/mw["ptn"]/1055.05585262*453.59237
+        ans = hf_phases['ptn_v'] + (quad(cp, Tref_K, (T-32)*(5/9)+273.15)[0] + srk.hrv((T-32)*(5/9)+273.15,P*6894.76,ptn.tc,ptn.pc,ptn.acen))/mw["ptn"]/1055.05585262*453.59237
         return ans
 
 # --------------------------------------------------
